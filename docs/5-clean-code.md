@@ -89,9 +89,7 @@ traduzida para um erro de aplicação com significado de negócio:
 try:
     payment_result = self._payment_gateway.charge(price, reference=ticket.id)
 except Exception as exc:
-    raise PaymentFailedError(
-        f"Pagamento recusado para o ingresso {ticket.id}: {exc}"
-    ) from exc
+    raise PaymentFailedError(f"Pagamento recusado para o ingresso {ticket.id}: {exc}") from exc
 
 if not payment_result.success:
     raise PaymentFailedError(
