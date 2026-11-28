@@ -32,8 +32,8 @@ jobs:
         # Tratamos esse caso como sucesso; qualquer outra falha continua
         # reprovando o PR normalmente.
         run: |
-          pytest
-          code=$?
+          pytest || code=$?
+          code=${code:-0}
           if [ "$code" -eq 5 ]; then
             echo "Nenhum teste coletado ainda neste PR — ok."
             exit 0
