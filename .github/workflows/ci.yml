@@ -27,4 +27,15 @@ jobs:
         run: ruff format --check .
 
       - name: Run tests
-        run: pytest
+        # pytest sai com codigo 5 quando nenhum teste e coletado — acontece so
+        # neste PR de scaffold, antes do primeiro teste existir no repositorio.
+        # Tratamos esse caso como sucesso; qualquer outra falha continua
+        # reprovando o PR normalmente.
+        run: |
+          pytest
+          code=$?
+          if [ "$code" -eq 5 ]; then
+            echo "Nenhum teste coletado ainda neste PR — ok."
+            exit 0
+          fi
+          exit "$code"
