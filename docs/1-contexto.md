@@ -9,7 +9,7 @@
 - **Projeto:** EventFlow
 - **Grupo:**
   - Guilherme Silveira Alves ([@guilherme-alvesz](https://github.com/guilherme-alvesz))
-  - Isabelly Letícia Horschutz
+  - Isabelly Letícia Horschutz ([@horschutzisabelly](https://github.com/horschutzisabelly))
   - Júlia Damária Lupi ([@julia2458](https://github.com/julia2458))
   - Marcos Junior ([@devMarcos12](https://github.com/devMarcos12))
   - Maysa Gabrielle Rodrigues de Melo ([@maysa-melo](https://github.com/maysa-melo))

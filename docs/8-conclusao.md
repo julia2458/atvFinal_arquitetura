@@ -39,6 +39,9 @@
 
 ## Referências
 
+- ABREU, Douglas H. S. *Estilos Arquiteturais de Software: guia de
+  consulta*. Material didático da disciplina Padrões e Arquitetura de
+  Software — Sistemas de Informação, PUC-Campinas, 2026.
 - ISO/IEC 25010:2023 — *Systems and software engineering — Systems and
   software Quality Requirements and Evaluation (SQuaRE) — Product quality
   model*. ISO/IEC, 2023.
@@ -52,9 +55,3 @@
 - Documentação oficial do SQLAlchemy 2.0. Disponível em:
   <https://docs.sqlalchemy.org/en/20/>.
 - Documentação oficial do Ruff. Disponível em: <https://docs.astral.sh/ruff/>.
-
-> **Pendência do grupo:** incluir aqui a referência completa (autor,
-> título, ano, link ou editora) do livro-texto indicado pelo professor
-> para a disciplina, usado como base dos capítulos citados ao longo desta
-> documentação (atributos de qualidade, estilos arquiteturais, ADRs e
-> padrões transversais).
