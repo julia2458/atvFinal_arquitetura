@@ -8,6 +8,7 @@ dependencies = [
     "uvicorn[standard]>=0.32",
     "sqlalchemy>=2.0",
     "pydantic>=2.9",
+    "email-validator>=2.2",
 ]
 
 [project.optional-dependencies]
@@ -41,6 +42,14 @@ ignore = []
 
 [tool.ruff.lint.isort]
 known-first-party = ["eventflow"]
+
+[tool.ruff.lint.per-file-ignores]
+# B008 (chamada de funcao em default de argumento) e o padrao recomendado
+# pelo proprio FastAPI para injecao de dependencias via `Depends(...)` —
+# nao e uma chamada "de verdade" a cada requisicao, e sim um marcador que o
+# FastAPI resolve em tempo de execucao.
+"src/eventflow/interface/api/routers/*.py" = ["B008"]
+"src/eventflow/interface/api/dependencies.py" = ["B008"]
 
 [tool.ruff.format]
 quote-style = "double"
