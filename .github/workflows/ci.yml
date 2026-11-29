@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Lint (ruff check)
+        run: ruff check .
+
+      - name: Format check (ruff format)
+        run: ruff format --check .
+
+      - name: Run tests
+        # pytest sai com codigo 5 quando nenhum teste e coletado — acontece so
+        # neste PR de scaffold, antes do primeiro teste existir no repositorio.
+        # Tratamos esse caso como sucesso; qualquer outra falha continua
+        # reprovando o PR normalmente.
+        run: |
+          pytest || code=$?
+          code=${code:-0}
+          if [ "$code" -eq 5 ]; then
+            echo "Nenhum teste coletado ainda neste PR — ok."
+            exit 0
+          fi
+          exit "$code"
