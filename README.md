@@ -97,5 +97,6 @@ curl -X POST http://127.0.0.1:8000/tickets/<ticket_id>/check-in
 - `main` é protegido: toda mudança entra por Pull Request, revisado por
   outro integrante (quem abre o PR não aprova o próprio PR).
 - Uma branch por mudança (`feat/...`, `fix/...`, `docs/...`).
-- Estratégia de merge única no projeto: **squash and merge**.
+- Estratégia de merge única no projeto: **merge commit** (configurada em
+  Settings → General → Pull Requests, com squash e rebase desabilitados).
 - O CI (`.github/workflows/ci.yml`) roda lint e testes em todo PR.
