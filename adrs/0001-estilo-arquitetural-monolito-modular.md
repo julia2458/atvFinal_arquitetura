@@ -17,6 +17,21 @@ Adotar um **monólito modular**: uma única aplicação implantável, mas
 organizada internamente em módulos com responsabilidades e fronteiras
 claras (domínio, aplicação, infraestrutura, interface — ver ADR-0003).
 
+Usando o vocabulário do capítulo do estilo na literatura adotada:
+
+- **Quando adotar:** domínio de tamanho pequeno/médio, uma única equipe
+  cuidando do sistema inteiro, sem necessidade comprovada de escalar partes
+  de forma independente — exatamente o cenário do EventFlow (5 pessoas,
+  um domínio de eventos/ingressos, prazo curto).
+- **Quando evitar:** times grandes e múltiplos precisando publicar de
+  forma independente, ou partes do sistema com perfis de carga muito
+  diferentes entre si — não é o caso aqui.
+- **Custo real:** o monólito modular concentra o processo (ver
+  "Consequências negativas" abaixo), mas evita o custo real mais caro na
+  fase atual do projeto, que seria a complexidade operacional de
+  múltiplos serviços sem nenhum ganho de escalabilidade comprovadamente
+  necessário.
+
 ## Alternativas consideradas
 
 1. **Microsserviços** (um serviço para eventos, outro para pagamentos,
