@@ -14,8 +14,8 @@ C4Context
     System_Ext(gateway, "Gateway de Pagamento", "Processa cobrancas (simulado neste trabalho)")
     System_Ext(notificacao, "Provedor de Notificacao", "Email/SMS (simulado neste trabalho)")
 
-    Rel(organizador, eventflow, "Cria e consulta eventos", "chamada HTTP")
-    Rel(participante, eventflow, "Compra ingresso, faz check-in", "chamada HTTP")
-    Rel(eventflow, gateway, "Cobra o ingresso", "chamada HTTP")
-    Rel(eventflow, notificacao, "Envia confirmacao de compra/check-in", "chamada HTTP")
+    Rel(organizador, eventflow, "chamada", "HTTPS/JSON - cria e consulta eventos")
+    Rel(participante, eventflow, "chamada", "HTTPS/JSON - compra ingresso, faz check-in")
+    Rel(eventflow, gateway, "chamada", "HTTP - cobra o ingresso")
+    Rel(eventflow, notificacao, "evento", "confirmacao de compra/check-in via Observer")
 ```
