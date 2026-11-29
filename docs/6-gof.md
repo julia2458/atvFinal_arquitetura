@@ -26,7 +26,7 @@ class EarlyBirdPricingStrategy:
         return event.base_price - event.base_price.percentage(self._discount_percent)
 ```
 
-[`src/eventflow/application/pricing.py#L28-L53`]({{REPO}}/blob/{{COMMIT}}/src/eventflow/application/pricing.py#L28-L53)
+[`src/eventflow/application/pricing.py#L28-L53`](https://github.com/julia2458/atvFinal_arquitetura/blob/e7086234ddacdab095f19fce8ae1093524dce871/src/eventflow/application/pricing.py#L28-L53)
 
 **Diagrama de classes:** `diagrams/gof-strategy.md`
 
@@ -73,7 +73,7 @@ class NotifierFactory(ABC):
         return NotifyingSubscriber(self.create_notifier(), formatter)
 ```
 
-[`src/eventflow/application/notifications.py#L76-L95`]({{REPO}}/blob/{{COMMIT}}/src/eventflow/application/notifications.py#L76-L95)
+[`src/eventflow/application/notifications.py#L76-L95`](https://github.com/julia2458/atvFinal_arquitetura/blob/e7086234ddacdab095f19fce8ae1093524dce871/src/eventflow/application/notifications.py#L76-L95)
 
 ```python
 class EmailNotifierFactory(NotifierFactory):
@@ -81,7 +81,7 @@ class EmailNotifierFactory(NotifierFactory):
         return EmailNotifier()
 ```
 
-[`src/eventflow/infrastructure/notifiers/factories.py#L17-L19`]({{REPO}}/blob/{{COMMIT}}/src/eventflow/infrastructure/notifiers/factories.py#L17-L19)
+[`src/eventflow/infrastructure/notifiers/factories.py#L17-L19`](https://github.com/julia2458/atvFinal_arquitetura/blob/e7086234ddacdab095f19fce8ae1093524dce871/src/eventflow/infrastructure/notifiers/factories.py#L17-L19)
 
 **Diagrama de classes:** `diagrams/gof-factory-method.md`
 
@@ -134,7 +134,7 @@ class EventPublisher:
             subscriber.handle(event)
 ```
 
-[`src/eventflow/application/notifications.py#L62-L73`]({{REPO}}/blob/{{COMMIT}}/src/eventflow/application/notifications.py#L62-L73)
+[`src/eventflow/application/notifications.py#L62-L73`](https://github.com/julia2458/atvFinal_arquitetura/blob/e7086234ddacdab095f19fce8ae1093524dce871/src/eventflow/application/notifications.py#L62-L73)
 
 **Diagrama de classes:** `diagrams/gof-observer.md`
 

@@ -41,7 +41,7 @@ def charge(self, amount: Money, reference: str) -> PaymentResult:
     return PaymentResult(success=False, reference=reference, message=str(last_error))
 ```
 
-[`src/eventflow/infrastructure/payment/resilient_payment_gateway.py#L44-L63`]({{REPO}}/blob/{{COMMIT}}/src/eventflow/infrastructure/payment/resilient_payment_gateway.py#L44-L63)
+[`src/eventflow/infrastructure/payment/resilient_payment_gateway.py#L44-L63`](https://github.com/julia2458/atvFinal_arquitetura/blob/e7086234ddacdab095f19fce8ae1093524dce871/src/eventflow/infrastructure/payment/resilient_payment_gateway.py#L44-L63)
 
 ## Por que o sistema precisa dele
 

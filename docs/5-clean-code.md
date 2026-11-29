@@ -34,7 +34,7 @@ def execute(self, ticket_id: str) -> Ticket:
     return ticket
 ```
 
-[`src/eventflow/application/use_cases/check_in.py#L24-L38`]({{REPO}}/blob/{{COMMIT}}/src/eventflow/application/use_cases/check_in.py#L24-L38)
+[`src/eventflow/application/use_cases/check_in.py#L24-L38`](https://github.com/julia2458/atvFinal_arquitetura/blob/e7086234ddacdab095f19fce8ae1093524dce871/src/eventflow/application/use_cases/check_in.py#L24-L38)
 
 A própria regra de transição de estado (pode ou não fazer check-in) nem
 mora aqui — está em `Ticket.check_in()`
@@ -73,7 +73,7 @@ tratamento, qualquer falha passageira cancelaria a compra do ingresso.
 """
 ```
 
-[`src/eventflow/infrastructure/payment/resilient_payment_gateway.py#L1-L19`]({{REPO}}/blob/{{COMMIT}}/src/eventflow/infrastructure/payment/resilient_payment_gateway.py#L1-L19)
+[`src/eventflow/infrastructure/payment/resilient_payment_gateway.py#L1-L19`](https://github.com/julia2458/atvFinal_arquitetura/blob/e7086234ddacdab095f19fce8ae1093524dce871/src/eventflow/infrastructure/payment/resilient_payment_gateway.py#L1-L19)
 
 ## Tratamento de erro explícito
 
@@ -97,7 +97,7 @@ if not payment_result.success:
     )
 ```
 
-[`src/eventflow/application/use_cases/purchase_ticket.py#L70-L84`]({{REPO}}/blob/{{COMMIT}}/src/eventflow/application/use_cases/purchase_ticket.py#L70-L84)
+[`src/eventflow/application/use_cases/purchase_ticket.py#L70-L84`](https://github.com/julia2458/atvFinal_arquitetura/blob/e7086234ddacdab095f19fce8ae1093524dce871/src/eventflow/application/use_cases/purchase_ticket.py#L70-L84)
 
 A camada HTTP (`interface/api/main.py`) depois traduz cada erro de
 aplicação em um código de status apropriado (`PaymentFailedError` → 402,
