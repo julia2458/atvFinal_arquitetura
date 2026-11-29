@@ -17,9 +17,9 @@ C4Container
     System_Ext(gateway, "Gateway de Pagamento", "Simulado")
     System_Ext(notificacao, "Provedor de Notificacao", "Simulado")
 
-    Rel(organizador, api, "Usa", "HTTPS/JSON")
-    Rel(participante, api, "Usa", "HTTPS/JSON")
-    Rel(api, db, "Le e escreve", "SQL (SQLAlchemy)")
-    Rel(api, gateway, "Cobra o ingresso", "chamada HTTP")
-    Rel(api, notificacao, "Envia notificacao", "chamada")
+    Rel(organizador, api, "chamada", "HTTPS/JSON")
+    Rel(participante, api, "chamada", "HTTPS/JSON")
+    Rel(api, db, "chamada", "SQL via SQLAlchemy")
+    Rel(api, gateway, "chamada", "HTTP - cobra o ingresso")
+    Rel(api, notificacao, "evento", "notificacao via Observer")
 ```

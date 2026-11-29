@@ -51,10 +51,10 @@ C4Context
     System_Ext(gateway, "Gateway de Pagamento", "Processa cobrancas (simulado neste trabalho)")
     System_Ext(notificacao, "Provedor de Notificacao", "Email/SMS (simulado neste trabalho)")
 
-    Rel(organizador, eventflow, "Cria e consulta eventos", "chamada HTTP")
-    Rel(participante, eventflow, "Compra ingresso, faz check-in", "chamada HTTP")
-    Rel(eventflow, gateway, "Cobra o ingresso", "chamada HTTP")
-    Rel(eventflow, notificacao, "Envia confirmacao de compra/check-in", "chamada HTTP")
+    Rel(organizador, eventflow, "chamada", "HTTPS/JSON - cria e consulta eventos")
+    Rel(participante, eventflow, "chamada", "HTTPS/JSON - compra ingresso, faz check-in")
+    Rel(eventflow, gateway, "chamada", "HTTP - cobra o ingresso")
+    Rel(eventflow, notificacao, "evento", "confirmacao de compra/check-in via Observer")
 ```
 
 ### Contêineres
@@ -74,11 +74,11 @@ C4Container
     System_Ext(gateway, "Gateway de Pagamento", "Simulado")
     System_Ext(notificacao, "Provedor de Notificacao", "Simulado")
 
-    Rel(organizador, api, "Usa", "HTTPS/JSON")
-    Rel(participante, api, "Usa", "HTTPS/JSON")
-    Rel(api, db, "Le e escreve", "SQL (SQLAlchemy)")
-    Rel(api, gateway, "Cobra o ingresso", "chamada HTTP")
-    Rel(api, notificacao, "Envia notificacao", "chamada")
+    Rel(organizador, api, "chamada", "HTTPS/JSON")
+    Rel(participante, api, "chamada", "HTTPS/JSON")
+    Rel(api, db, "chamada", "SQL via SQLAlchemy")
+    Rel(api, gateway, "chamada", "HTTP - cobra o ingresso")
+    Rel(api, notificacao, "evento", "notificacao via Observer")
 ```
 
 ### Componentes
@@ -105,14 +105,14 @@ C4Component
     System_Ext(gateway, "Gateway de pagamento externo (simulado)")
 
     Rel(routers, usecases, "chamada")
-    Rel(usecases, domain, "usa entidades/portas")
-    Rel(usecases, pricing, "resolve estrategia")
-    Rel(usecases, notifications, "publica evento")
-    Rel(usecases, repo, "chamada via porta EventRepository/TicketRepository")
-    Rel(usecases, payment, "chamada via porta PaymentGateway")
-    Rel(notifications, notifiers, "chamada via porta Notifier")
-    Rel(repo, db, "SQL")
-    Rel(payment, gateway, "chamada HTTP (simulada)")
+    Rel(usecases, domain, "chamada", "usa entidades/portas")
+    Rel(usecases, pricing, "chamada", "resolve estrategia")
+    Rel(usecases, notifications, "evento", "publica TicketPurchased/AttendeeCheckedIn")
+    Rel(usecases, repo, "chamada", "via porta EventRepository/TicketRepository")
+    Rel(usecases, payment, "chamada", "via porta PaymentGateway")
+    Rel(notifications, notifiers, "chamada", "via porta Notifier")
+    Rel(repo, db, "chamada", "SQL")
+    Rel(payment, gateway, "chamada", "HTTP simulado")
 ```
 
 ## 3.4 Diagrama de sequência — compra de ingresso
