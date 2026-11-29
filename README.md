@@ -9,6 +9,11 @@ Trabalho final da disciplina **Padrões e Arquitetura de Software**
 (Sistemas de Informação — turma 12452 — 2026-2, PUC-Campinas, professor
 Douglas Henrique Siqueira Abreu).
 
+> Os links permanentes para trechos de código citados em `docs/4-solid.md`,
+> `docs/5-clean-code.md`, `docs/6-gof.md` e `docs/7-transversal.md` apontam
+> para o commit `e7086234ddacdab095f19fce8ae1093524dce871` do `main` —
+> o commit mais recente no momento em que a documentação foi finalizada.
+
 ## Grupo
 
 - Guilherme Silveira Alves ([@guilherme-alvesz](https://github.com/guilherme-alvesz))

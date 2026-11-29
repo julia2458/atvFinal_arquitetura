@@ -20,7 +20,7 @@ def register_sale(self) -> None:
     self.tickets_sold += 1
 ```
 
-[`src/eventflow/domain/entities.py#L45-L49`]({{REPO}}/blob/{{COMMIT}}/src/eventflow/domain/entities.py#L45-L49)
+[`src/eventflow/domain/entities.py#L45-L49`](https://github.com/julia2458/atvFinal_arquitetura/blob/e7086234ddacdab095f19fce8ae1093524dce871/src/eventflow/domain/entities.py#L45-L49)
 
 **Efeito no código:** `PurchaseTicketUseCase` (que orquestra a compra) não
 precisa saber *como* a capacidade é controlada — só chama
@@ -48,7 +48,7 @@ def resolve_pricing_strategy(category: TicketCategory) -> PricingStrategy:
         raise ValueError(f"Nenhuma estrategia de preco registrada para {category}") from exc
 ```
 
-[`src/eventflow/application/pricing.py#L66-L82`]({{REPO}}/blob/{{COMMIT}}/src/eventflow/application/pricing.py#L66-L82)
+[`src/eventflow/application/pricing.py#L66-L82`](https://github.com/julia2458/atvFinal_arquitetura/blob/e7086234ddacdab095f19fce8ae1093524dce871/src/eventflow/application/pricing.py#L66-L82)
 
 **Efeito no código:** para adicionar uma categoria nova (ex: "estudante"),
 o grupo cria uma classe nova implementando `PricingStrategy` e adiciona
@@ -69,7 +69,7 @@ class EventRepository(Protocol):
     def list_all(self) -> list[Event]: ...
 ```
 
-[`src/eventflow/domain/ports.py#L23-L32`]({{REPO}}/blob/{{COMMIT}}/src/eventflow/domain/ports.py#L23-L32)
+[`src/eventflow/domain/ports.py#L23-L32`](https://github.com/julia2458/atvFinal_arquitetura/blob/e7086234ddacdab095f19fce8ae1093524dce871/src/eventflow/domain/ports.py#L23-L32)
 
 **Efeito no código (prova em teste):** `tests/test_repositories.py` roda a
 *mesma* suíte de testes injetando ora `InMemoryEventRepository`, ora
@@ -91,7 +91,7 @@ class Notifier(Protocol):
     def send(self, recipient: str, message: str) -> None: ...
 ```
 
-[`src/eventflow/domain/ports.py#L47-L52`]({{REPO}}/blob/{{COMMIT}}/src/eventflow/domain/ports.py#L47-L52)
+[`src/eventflow/domain/ports.py#L47-L52`](https://github.com/julia2458/atvFinal_arquitetura/blob/e7086234ddacdab095f19fce8ae1093524dce871/src/eventflow/domain/ports.py#L47-L52)
 
 **Efeito no código:** `EventRepository` e `TicketRepository` também são
 separadas uma da outra (linhas 23-44 do mesmo arquivo) — um caso de uso
@@ -115,7 +115,7 @@ class PurchaseTicketUseCase:
     ) -> None:
 ```
 
-[`src/eventflow/application/use_cases/purchase_ticket.py#L39-L46`]({{REPO}}/blob/{{COMMIT}}/src/eventflow/application/use_cases/purchase_ticket.py#L39-L46)
+[`src/eventflow/application/use_cases/purchase_ticket.py#L39-L46`](https://github.com/julia2458/atvFinal_arquitetura/blob/e7086234ddacdab095f19fce8ae1093524dce871/src/eventflow/application/use_cases/purchase_ticket.py#L39-L46)
 
 Quem decide **qual** implementação concreta entra em cada porta é a raiz
 de composição, isolada num único lugar:
@@ -132,7 +132,7 @@ def get_purchase_ticket_use_case(
     )
 ```
 
-[`src/eventflow/interface/api/dependencies.py#L65-L73`]({{REPO}}/blob/{{COMMIT}}/src/eventflow/interface/api/dependencies.py#L65-L73)
+[`src/eventflow/interface/api/dependencies.py#L65-L73`](https://github.com/julia2458/atvFinal_arquitetura/blob/e7086234ddacdab095f19fce8ae1093524dce871/src/eventflow/interface/api/dependencies.py#L65-L73)
 
 **Efeito no código:** trocar o banco (SQLite → outro) ou o gateway de
 pagamento exige mudar apenas `dependencies.py` — nenhuma linha de
