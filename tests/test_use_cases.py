@@ -91,9 +91,7 @@ def test_purchase_ticket_publishes_event_with_ticket_and_attendee_details(
     )
 
     ticket = use_case.execute(
-        PurchaseTicketInput(
-            event_id=event.id, attendee=attendee, category=TicketCategory.STANDARD
-        )
+        PurchaseTicketInput(event_id=event.id, attendee=attendee, category=TicketCategory.STANDARD)
     )
 
     assert published_events == [
