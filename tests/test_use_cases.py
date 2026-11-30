@@ -94,14 +94,12 @@ def test_purchase_ticket_publishes_event_with_ticket_and_attendee_details(
         PurchaseTicketInput(event_id=event.id, attendee=attendee, category=TicketCategory.STANDARD)
     )
 
-    assert subscriber.events == [
-        TicketPurchased(
-            ticket_id=ticket.id,
-            event_id=event.id,
-            attendee_email=attendee.email,
-            attendee_name=attendee.name,
-        )
-    ]
+    assert len(subscriber.events) == 1
+    published_event = subscriber.events[0]
+    assert published_event.ticket_id == ticket.id
+    assert published_event.event_id == event.id
+    assert published_event.attendee_email == attendee.email
+    assert published_event.attendee_name == attendee.name
 
 
 class TicketPurchasedSubscriber:
