@@ -82,9 +82,9 @@ def test_purchase_ticket_publishes_event_with_ticket_and_attendee_details(
     event_repository, ticket_repository
 ):
     event = create_event(event_repository)
-    published_events: list[TicketPurchased] = []
+    subscriber = TicketPurchasedSubscriber()
     event_publisher = EventPublisher()
-    event_publisher.subscribe(published_events.append)
+    event_publisher.subscribe(subscriber)
     attendee = make_attendee()
     use_case = PurchaseTicketUseCase(
         event_repository, ticket_repository, MockPaymentGateway(), event_publisher
@@ -94,7 +94,7 @@ def test_purchase_ticket_publishes_event_with_ticket_and_attendee_details(
         PurchaseTicketInput(event_id=event.id, attendee=attendee, category=TicketCategory.STANDARD)
     )
 
-    assert published_events == [
+    assert subscriber.events == [
         TicketPurchased(
             ticket_id=ticket.id,
             event_id=event.id,
@@ -102,6 +102,14 @@ def test_purchase_ticket_publishes_event_with_ticket_and_attendee_details(
             attendee_name=attendee.name,
         )
     ]
+
+
+class TicketPurchasedSubscriber:
+    def __init__(self):
+        self.events: list[TicketPurchased] = []
+
+    def handle(self, event: TicketPurchased) -> None:
+        self.events.append(event)
 
 
 def test_purchase_ticket_raises_when_event_does_not_exist(
