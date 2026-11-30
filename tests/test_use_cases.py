@@ -11,6 +11,7 @@ from eventflow.application.use_cases.purchase_ticket import (
     PurchaseTicketUseCase,
 )
 from eventflow.domain.entities import Attendee, EventSoldOutError, InvalidTicketStateError, Ticket
+from eventflow.domain.events import TicketPurchased
 from eventflow.domain.value_objects import Money, TicketCategory, TicketStatus
 from eventflow.infrastructure.payment.mock_payment_gateway import MockPaymentGateway
 from eventflow.infrastructure.repositories.in_memory_repository import (
@@ -75,6 +76,34 @@ def test_purchase_ticket_happy_path_charges_and_notifies(
     assert ticket.status == TicketStatus.PAID
     assert ticket_repository.get_by_id(ticket.id) is not None
     assert event_repository.get_by_id(event.id).tickets_sold == 1
+
+
+def test_purchase_ticket_publishes_event_with_ticket_and_attendee_details(
+    event_repository, ticket_repository
+):
+    event = create_event(event_repository)
+    published_events: list[TicketPurchased] = []
+    event_publisher = EventPublisher()
+    event_publisher.subscribe(published_events.append)
+    attendee = make_attendee()
+    use_case = PurchaseTicketUseCase(
+        event_repository, ticket_repository, MockPaymentGateway(), event_publisher
+    )
+
+    ticket = use_case.execute(
+        PurchaseTicketInput(
+            event_id=event.id, attendee=attendee, category=TicketCategory.STANDARD
+        )
+    )
+
+    assert published_events == [
+        TicketPurchased(
+            ticket_id=ticket.id,
+            event_id=event.id,
+            attendee_email=attendee.email,
+            attendee_name=attendee.name,
+        )
+    ]
 
 
 def test_purchase_ticket_raises_when_event_does_not_exist(
